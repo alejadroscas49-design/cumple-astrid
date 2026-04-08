@@ -1,0 +1,175 @@
+body {
+    background-color: #020a1b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+.texto span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.texto span img {
+    width: 8vw;
+    height: 8vw;
+    object-fit: contain;
+}
+
+.texto span {
+    display: inline-block;
+    font-size: 8vw;
+    font-weight: bold;
+    color: #ff7043;
+
+    opacity: 0;
+    transform: translateY(-50vh);
+    animation: caer 0.6s ease forwards;
+
+    text-shadow: 0 0 10px rgba(255, 112, 67, 0.8);
+}
+
+
+.cake {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 5vh;
+}
+
+.layer {
+    width: 60vw; 
+    height: 6vh;
+    border-radius: 12px;
+    margin: 1vh 0;
+
+    opacity: 0;
+    transform: translateY(-50vh);
+    animation: caer 0.8s ease forwards;
+}
+
+.candle {
+    width: 2vw;
+    height: 6vh;
+    background: white;
+    border-radius: 3px;
+    margin-bottom: -1vh;
+
+    opacity: 0;
+    transform: translateY(-50vh);
+    animation: caer 0.8s ease forwards;
+}
+
+.flame {
+    width: 2vw;
+    height: 2vw;
+    background: gold;
+    border-radius: 50%;
+    margin-bottom: 1vh;
+    animation: parpadeo 0.3s infinite alternate;
+}
+
+/*ANIMACIOOOOOON */
+@keyframes caer {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes parpadeo {
+    from { transform: scale(1); }
+    to { transform: scale(1.3); }
+}
+
+.flores img {
+    width: 40vw;
+    max-width: 250px;
+    height: auto;
+
+    opacity: 0;
+    transform: translateY(100px);
+    animation: aparecer 1s ease forwards;
+    animation-delay: 3.5s;
+}
+
+/* CONTENEDOR DE FONDO */
+.fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* no estorba clicks */
+    z-index: -1; /* atrás de todo */
+}
+
+/* CADA EXPLOSIÓN */
+.fw {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: transparent;
+    animation: subir 2.5s ease-out infinite;
+}
+
+/* POSICIONES DIFERENTES */
+.fw:nth-child(1) { left: 20%; animation-delay: 0s; }
+.fw:nth-child(2) { left: 50%; animation-delay: 1s; }
+.fw:nth-child(3) { left: 70%; animation-delay: 2s; }
+.fw:nth-child(4) { left: 35%; animation-delay: 1.5s; }
+
+/* SUBE COMO COHETE */
+@keyframes subir {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    70% {
+        transform: translateY(30vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(30vh);
+        opacity: 0;
+    }
+}
+
+/* EXPLOSIÓN */
+.fw::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+
+    box-shadow:
+        0 -30px #ff4d6d,
+        30px 0 #ffd166,
+        -30px 0 #06d6a0,
+        0 30px #118ab2,
+        20px 20px #f72585,
+        -20px -20px #7209b7;
+
+    animation: explotar 2.5s ease-out infinite;
+}
+
+/* EXPANSIÓN */
+@keyframes explotar {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.5);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
